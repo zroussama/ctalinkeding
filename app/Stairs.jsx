@@ -16,7 +16,7 @@ const reverseIndex = (index) => {
   const totalSteps = 6;
   return totalSteps - index - 1;
 };
-
+// here we go
 const Stairs = () => {
   return (
     <>
