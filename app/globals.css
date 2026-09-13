@@ -23,3 +23,74 @@
     -webkit-text-stroke: 1px #00ff99;
   }
 }
+
+/* Premium Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.3; filter: blur(40px); }
+  50% { opacity: 0.6; filter: blur(60px); }
+}
+
+@keyframes progress-grow {
+  from { height: 0; }
+  to { height: 100%; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* Noise texture overlay */
+.bg-noise {
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+}
+
+/* Timeline Utilities */
+.timeline-track {
+  background: linear-gradient(to bottom, transparent, #00ff99 15%, #00ff99 85%, transparent);
+}
+
+.timeline-dot-shadow {
+  box-shadow: 0 0 15px #00ff99, 0 0 30px rgba(0, 255, 153, 0.4);
+}
+
+/* Glassmorphism primitives */
+.glass-panel {
+  @apply bg-white/5 backdrop-blur-lg border border-white/10;
+}
+
+.glass-panel-hover {
+  @apply hover:bg-white/10 hover:border-white/20 transition-all duration-300;
+}
+
+/* Aspect Ratio Containers for Embeds */
+.aspect-video-rich {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 */
+}
+
+.aspect-video-rich iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+.scroll-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
